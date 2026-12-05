@@ -27,9 +27,9 @@ public final class InvseeTracker {
 
     /** Aufgerufen, bevor ein Befehl gesendet wird (ohne fuehrendes "/"). */
     public static void onCommand(String command) {
-        String first = command.trim().split("\\s+")[0].toLowerCase(Locale.ROOT);
-        int colon = first.indexOf(':');            // "essentials:invsee" -> "invsee"
-        if (colon >= 0) first = first.substring(colon + 1);
+                String raw = command.trim().split("\\s+")[0].toLowerCase(Locale.ROOT);
+        int colon = raw.indexOf(':');
+        final String first = colon >= 0 ? raw.substring(colon + 1) : raw;
         if (InvseePanelConfig.get().commandNames.stream().anyMatch(n -> n.equalsIgnoreCase(first))) {
             lastCommandMs = System.currentTimeMillis();
         }
