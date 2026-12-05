@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "invsee_panel",
+  "version": "${version}",
+  "name": "Invsee Panel",
+  "description": "Zeigt neben einem per /invsee geoeffneten fremden Inventar an, wie viele Totems, End Crystals, Maces usw. darin liegen. Reine Client-Anzeige.",
+  "authors": ["Invsee Panel"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["de.invseepanel.InvseePanelClient"]
+  },
+  "mixins": ["invsee_panel.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
